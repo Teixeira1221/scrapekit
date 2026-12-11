@@ -1,0 +1,12 @@
+# Front-page stories from Hacker News.
+name: hacker-news
+start_url: https://news.ycombinator.com/
+item: tr.athing
+fields:
+  rank:  { css: span.rank, type: int }
+  title: { css: span.titleline > a, required: true }
+  link:  { css: span.titleline > a, attr: href, type: url }
+  site:  { css: span.sitestr }
+next_page: a.morelink
+max_pages: 2
+delay: 2

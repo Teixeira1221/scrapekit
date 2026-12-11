@@ -1,0 +1,37 @@
+name: Scrape
+
+on:
+  workflow_dispatch:
+    inputs:
+      spec:
+        description: "Spec file"
+        default: "examples/books.yaml"
+        required: true
+      format:
+        description: "Output format"
+        type: choice
+        options: [xlsx, csv, json, jsonl]
+        default: xlsx
+      pages:
+        description: "Max pages (empty = use the spec)"
+        required: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run scraper
+        run: |
+          NAME=$(basename "${{ inputs.spec }}" .yaml)
+          PAGES="${{ inputs.pages }}"
+          python -m scrapekit run "${{ inputs.spec }}" -o "output/$NAME.${{ inputs.format }}" ${PAGES:+--pages $PAGES}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scrape-results
+          path: output/

@@ -1,0 +1,12 @@
+# Quotes, authors and tags from quotes.toscrape.com (another scraping sandbox).
+name: quotes
+start_url: https://quotes.toscrape.com/
+item: div.quote
+fields:
+  text:   { css: span.text, required: true }
+  author: { css: small.author }
+  tags:   { css: a.tag, many: true }
+  author_url: { css: "span a", attr: href, type: url }
+next_page: li.next a
+max_pages: 10
+delay: 1

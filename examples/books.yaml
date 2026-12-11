@@ -1,0 +1,14 @@
+# Every book in the catalogue of books.toscrape.com, a sandbox site made for scraping practice.
+name: books
+start_url: https://books.toscrape.com/
+item: article.product_pod
+fields:
+  title:    { css: h3 a, attr: title, required: true }
+  price:    { css: .price_color, type: price }
+  rating:   { css: p.star-rating, attr: class, regex: "star-rating (\\w+)" }
+  in_stock: { css: .availability, regex: "(In stock|Out of stock)" }
+  url:      { css: h3 a, attr: href, type: url }
+  image:    { css: img, attr: src, type: url }
+next_page: li.next a
+max_pages: 50
+delay: 1
